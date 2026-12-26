@@ -54,9 +54,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <div className="grid gap-8 lg:grid-cols-[1fr_280px]">
         <div>
           <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
-            <Link href="/dashboard" className={`rounded-full px-3 py-1 ${!sp.status ? "bg-navy text-white" : "bg-white text-muted ring-1 ring-line"}`}>All ({rows.length})</Link>
+            <Link href="/dashboard" className={`rounded-full px-3 py-1 ${!sp.status ? "bg-accent text-white" : "bg-surface text-muted ring-1 ring-line"}`}>All ({rows.length})</Link>
             {(["draft", "submitted", "in_review", "changes_requested", "approved", "published", "rejected"] as SubmissionStatus[]).map((st) => (
-              <Link key={st} href={`/dashboard?status=${st}`} className={`rounded-full px-3 py-1 ${sp.status === st ? "bg-navy text-white" : "bg-white text-muted ring-1 ring-line"}`}>
+              <Link key={st} href={`/dashboard?status=${st}`} className={`rounded-full px-3 py-1 ${sp.status === st ? "bg-accent text-white" : "bg-surface text-muted ring-1 ring-line"}`}>
                 {STATUS_LABEL[st]}
               </Link>
             ))}
@@ -80,7 +80,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                           <span className="font-mono">{s.code}</span> · {orgName ?? "Personal"} · {s.contactName}
                         </p>
                       </td>
-                      <td className="td hidden whitespace-nowrap text-muted md:table-cell" title={formatDate(s.updatedAt, true)}>{timeAgo(s.updatedAt)}</td>
+                      <td className="td hidden whitespace-nowrap text-muted md:table-cell" data-tip={formatDate(s.updatedAt, true)}>{timeAgo(s.updatedAt)}</td>
                       <td className="td"><StatusBadge status={s.status} /></td>
                     </tr>
                   ))}

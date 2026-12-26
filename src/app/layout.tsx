@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { getTheme } from "@/lib/theme-server";
+import { Tooltips } from "@/components/Tooltips";
 import "./globals.css";
 
 const inter = localFont({
@@ -28,10 +30,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${serif.variable}`}>
-      <body className="min-h-screen">{children}</body>
+    <html lang="en" data-theme={await getTheme()} className={`${inter.variable} ${serif.variable}`}>
+      <body className="min-h-screen">
+        {children}
+        <Tooltips />
+      </body>
     </html>
   );
 }

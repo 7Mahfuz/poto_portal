@@ -11,7 +11,6 @@ const v = (name: string) => {
 export const env = {
   appUrl: v("APP_URL") ?? "http://localhost:3100",
   appSecret: v("APP_SECRET") ?? "dev-only-secret-change-me-in-production",
-  demoMode: (v("DEMO_MODE") ?? "true") === "true",
 
   databaseUrl: v("DATABASE_URL"), // Supabase Postgres; unset = embedded PGlite in .data/pglite
   autoMigrate: (v("AUTO_MIGRATE") ?? "true") === "true",

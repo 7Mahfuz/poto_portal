@@ -17,16 +17,7 @@ npm run dev                     # http://localhost:3100
 
 On the first start the portal creates an embedded Postgres database in `.data/pglite` and fills it with demo data. Uploads are saved to `.data/uploads` and emails are logged in **Admin → Email outbox**. `npm run db:reset` wipes the local demo data.
 
-Demo accounts (password `Demo!2026`):
-
-| Email | Role |
-|---|---|
-| admin@potomac24.demo | Administrator: everything, including limits and organizations |
-| editor@potomac24.demo | Editor: review queue |
-| dana@chesapeaketech.demo | Partner owner (fictional "Chesapeake Technology Development Corp.") |
-| lee@chesapeaketech.demo | Partner representative |
-| sam@pvlab.demo | Partner owner (fictional university lab, with custom 250 MB limit) |
-| alex@example.com | Community contributor |
+The demo sign-ins are in `DEMO_ACCOUNTS.md`, a local file that git ignores. The portal never shows them.
 
 ## Demo script (about 10 minutes)
 
@@ -72,6 +63,12 @@ Browser ──► Next.js 16 app (Vercel)  ── pages + API routes + server ac
 - **Guests** get a random token. Only its hash is stored, and the token is part of their private tracking link. Guest submissions are rate-limited per IP.
 - **Statuses:** draft → submitted → in review → changes requested ⇄ resubmitted → approved → published. A submission can also end as not accepted (declined) or withdrawn. Only editors move submissions forward, and every change is recorded in the timeline and the audit log.
 
+## Look and feel
+
+- **Themes** (`src/lib/theme.ts`, colours in `src/app/globals.css`): Potomac (default), Claude and Dark. The choice is kept in a cookie, so pages arrive in the right theme. To add one, add it to `THEMES` with an icon in `ThemeSwitcher.tsx`, then a `[data-theme="…"]` block in the CSS. Use tokens such as `bg-surface`, `bg-accent` and `text-ink`, not `bg-white`.
+- **Tooltips**: add `data-tip="…"` to any element.
+- **three.js** draws the sign-in backdrop and the tooltip background. It loads only when needed and holds still when the visitor prefers reduced motion.
+
 ## Going live
 
 1. **Supabase.** Create a project and set `DATABASE_URL` to the transaction pooler (port 6543). Then run `npm run db:migrate`, which also inserts the demo data into an empty database. Delete the demo users after launch, or seed a clean database instead.
@@ -82,7 +79,7 @@ Browser ──► Next.js 16 app (Vercel)  ── pages + API routes + server ac
 3. **Cloudinary.** Set the cloud name and API key/secret. Uploads go into `CLOUDINARY_FOLDER`.
 4. **WordPress.** Create an Application Password for a user with the Editor or Author role. This needs WordPress 5.6 or later; check this on potomac24.com first. Set `WP_URL`, `WP_USER` and `WP_APP_PASSWORD`, and leave `WP_POST_STATUS=draft`.
 5. **Email and bot protection.** Set the Resend key and verify the potomac24.com sending domain. Set the Turnstile keys.
-6. **Vercel.** Import the project, add the environment variables, then set `DEMO_MODE=false` and a long random `APP_SECRET`. Point a CNAME for `portal.potomac24.com` at Vercel. WordPress stays on Cloudways and is not changed.
+6. **Vercel.** Import the project, add the environment variables, then set a long random `APP_SECRET`. Point a CNAME for `portal.potomac24.com` at Vercel. WordPress stays on Cloudways and is not changed.
 
 ## Not built yet (phase 2)
 

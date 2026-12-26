@@ -36,7 +36,7 @@ export default async function Home() {
           <p className="mt-4 text-sm text-muted">No account needed to submit. Create one to track status and keep drafts.</p>
         </div>
         <div className="card relative overflow-hidden p-6">
-          <div className="absolute inset-x-0 top-0 h-1 bg-navy" aria-hidden />
+          <div className="absolute inset-x-0 top-0 h-1 bg-accent" aria-hidden />
           <p className="kicker mb-4">How it works</p>
           <ol className="space-y-5">
             {[
@@ -46,7 +46,7 @@ export default async function Home() {
               ["Publication", "Approved stories are edited and published on potomac24.com and in the app."],
             ].map(([t, d], i) => (
               <li key={t} className="flex gap-4">
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">{i + 1}</span>
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-white">{i + 1}</span>
                 <div>
                   <p className="font-semibold">{t}</p>
                   <p className="text-sm leading-relaxed text-muted">{d}</p>
@@ -84,7 +84,7 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="card relative overflow-hidden border-navy/20 bg-navy-deep p-7 text-white">
+        <div className="card relative overflow-hidden border-navy/20 bg-panel p-7 text-white">
           <div className="mb-4 flex items-center gap-3">
             <span className="flex size-10 items-center justify-center rounded-lg bg-white/10"><BadgeCheck className="size-5" aria-hidden /></span>
             <div>
@@ -104,13 +104,13 @@ export default async function Home() {
             <Feature dark icon={<ArrowRight className="size-4" />}>Priority editorial review</Feature>
           </ul>
           <div className="mt-6">
-            <Link href="/login" className="btn bg-white text-navy-deep hover:bg-navy-50">Partner sign in</Link>
+            <Link href="/login" className="btn bg-white text-panel hover:bg-white/90">Partner sign in</Link>
           </div>
           <p className="mt-4 text-xs text-white/50">To become a partner, contact editor@potomac24.com.</p>
         </div>
       </section>
 
-      <p className="mt-10 rounded-lg border border-line bg-white px-5 py-4 text-sm text-muted">
+      <p className="mt-10 rounded-lg border border-line bg-surface px-5 py-4 text-sm text-muted">
         <strong className="text-ink">Editorial independence:</strong> all submissions, from guests and partners alike, go through the same
         screening, review and approval before anything is published. Submission does not guarantee publication.
       </p>

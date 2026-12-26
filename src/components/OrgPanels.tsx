@@ -37,7 +37,7 @@ export async function MembersPanel({ db, org, actor, canManage, maxReps, actions
           <p className="font-semibold">Invitation created.</p>
           <p className="mt-1">We emailed the link (see Admin → Outbox in the demo). You can also share it directly; it is shown only once.</p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <code className="max-w-full truncate rounded bg-white px-2 py-1 text-xs">/invite/{newInviteToken}</code>
+            <code className="max-w-full truncate rounded bg-surface px-2 py-1 text-xs">/invite/{newInviteToken}</code>
             <CopyButton text={`/invite/${newInviteToken}`} />
           </div>
         </div>
@@ -60,7 +60,7 @@ export async function MembersPanel({ db, org, actor, canManage, maxReps, actions
                   {Object.entries(MEMBER_ROLES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                 </select>
                 <button className="btn-secondary btn-sm">Save</button>
-                <button className="btn-ghost btn-sm text-rose-700" name="remove" value="1">Remove</button>
+                <button className="btn-ghost btn-sm text-rose-700" name="remove" value="1" data-tip="Remove this person from the organization">Remove</button>
               </form>
             ) : (
               <span className="rounded-full bg-paper px-2.5 py-1 text-xs font-semibold text-muted ring-1 ring-line">{MEMBER_ROLES[role]}</span>
@@ -78,7 +78,7 @@ export async function MembersPanel({ db, org, actor, canManage, maxReps, actions
               <form action={actions.revoke}>
                 <input type="hidden" name="orgId" value={org.id} />
                 <input type="hidden" name="inviteId" value={i.id} />
-                <button className="btn-ghost btn-sm">Revoke</button>
+                <button className="btn-ghost btn-sm" data-tip="Cancel this invitation link">Revoke</button>
               </form>
             )}
           </li>

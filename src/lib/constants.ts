@@ -21,6 +21,24 @@ export const STATUS_LABEL: Record<SubmissionStatus, string> = {
   withdrawn: "Withdrawn",
 };
 
+/** Short explanations shown when hovering a status badge. */
+export const STATUS_TIP: Record<SubmissionStatus, string> = {
+  draft: "Not sent to the editors yet",
+  submitted: "Sent, waiting for an editor to pick it up",
+  in_review: "An editor is reading it now",
+  changes_requested: "The editors asked for edits before it can go ahead",
+  approved: "Accepted, waiting to be published",
+  published: "Live, or sent to potomac24.com for publishing",
+  rejected: "The editors decided not to publish it",
+  withdrawn: "Taken back by the submitter",
+};
+
+export const TYPE_TIP: Record<string, string> = {
+  partner: "Sent on behalf of a verified partner organization",
+  community: "Sent from a free community account",
+  guest: "Sent without an account",
+};
+
 export const CATEGORIES = [
   "Funding & Investment",
   "Startups & Entrepreneurship",

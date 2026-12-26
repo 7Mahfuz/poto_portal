@@ -35,7 +35,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
         <Stat label="Submitted this month" value={month} />
       </div>
       <div className="grid gap-6 xl:grid-cols-[1fr_300px]">
-        <div>
+        <div className="min-w-0">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-semibold">Next up <span className="font-normal text-muted">(partners first, then oldest)</span></h2>
             <Link href="/admin/queue" className="text-sm font-semibold text-navy hover:underline">Open queue →</Link>
@@ -50,7 +50,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
               return (
                 <div key={t} className="mb-3">
                   <div className="mb-1 flex justify-between text-sm"><span className="capitalize">{t}</span><span className="tabular-nums text-muted">{n}</span></div>
-                  <div className="h-2 overflow-hidden rounded-full bg-paper"><div className={`h-full ${t === "partner" ? "bg-navy" : t === "community" ? "bg-navy/50" : "bg-slate-300"}`} style={{ width: `${(n / total) * 100}%` }} /></div>
+                  <div className="h-2 overflow-hidden rounded-full bg-paper"><div className={`h-full ${t === "partner" ? "bg-accent" : t === "community" ? "bg-accent/50" : "bg-slate-300"}`} style={{ width: `${(n / total) * 100}%` }} /></div>
                 </div>
               );
             })}

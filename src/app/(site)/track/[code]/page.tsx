@@ -37,7 +37,7 @@ export default async function TrackPage({ params, searchParams }: { params: Prom
             Tracking code <strong className="font-mono">{s.code}</strong>. Save this private link: it is the only way to check the status, reply to editors and edit your submission without an account. We also emailed it to {s.contactEmail}.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <code className="max-w-full truncate rounded bg-white px-2 py-1 text-xs">{link}</code>
+            <code className="max-w-full truncate rounded bg-surface px-2 py-1 text-xs">{link}</code>
             <CopyButton text={link} />
           </div>
         </div>

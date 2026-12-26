@@ -25,7 +25,7 @@ const LINK_STATUS: Record<string, [string, string]> = {
 const ACTION_STYLE: Partial<Record<SubmissionStatus, { label: string; cls: string; needsMessage?: boolean }>> = {
   in_review: { label: "Start review", cls: "btn-secondary" },
   changes_requested: { label: "Request changes", cls: "btn-secondary", needsMessage: true },
-  approved: { label: "Approve", cls: "btn bg-emerald-600 text-white hover:bg-emerald-700" },
+  approved: { label: "Approve", cls: "btn bg-emerald-600 text-white hover:brightness-90" },
   rejected: { label: "Decline", cls: "btn-danger", needsMessage: true },
 };
 
@@ -71,7 +71,7 @@ export default async function ReviewPage({ params, searchParams }: { params: Pro
           return a.needsMessage || to === "approved" ? (
             <details key={to} className="group">
               <summary className={`${a.cls} cursor-pointer list-none`}>{a.label}</summary>
-              <form action={changeStatusAction} className="mt-3 w-[min(520px,85vw)] space-y-2 rounded-lg border border-line bg-white p-4 shadow-lg">
+              <form action={changeStatusAction} className="mt-3 w-[min(520px,85vw)] space-y-2 rounded-lg border border-line bg-surface p-4 shadow-lg">
                 <input type="hidden" name="id" value={s.id} />
                 <input type="hidden" name="to" value={to} />
                 <label className="label" htmlFor={`m-${to}`}>{a.needsMessage ? "Message to the submitter (required)" : "Optional message to the submitter"}</label>
@@ -271,7 +271,7 @@ export default async function ReviewPage({ params, searchParams }: { params: Pro
             <ol className="space-y-2.5 text-sm">
               {events.map((e) => (
                 <li key={e.id} className="flex gap-3">
-                  <span className="mt-1.5 size-2 shrink-0 rounded-full bg-navy" aria-hidden />
+                  <span className="mt-1.5 size-2 shrink-0 rounded-full bg-accent" aria-hidden />
                   <div>
                     <p><strong>{STATUS_LABEL[e.toStatus as SubmissionStatus] ?? e.toStatus}</strong> <span className="text-muted">by {e.actorLabel.replace(/ <.*>/, "")}</span></p>
                     <p className="text-xs text-muted">{formatDate(e.createdAt, true)}{e.note ? ` · ${e.note}` : ""}</p>

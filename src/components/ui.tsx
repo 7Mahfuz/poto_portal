@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { STATUS_LABEL, SUBMITTER_TYPE_LABEL, type SubmissionStatus } from "@/lib/constants";
-import { BadgeCheck, Star } from "lucide-react";
+import { STATUS_LABEL, STATUS_TIP, TYPE_TIP, SUBMITTER_TYPE_LABEL, type SubmissionStatus } from "@/lib/constants";
+import { BadgeCheck, CircleQuestionMark, Star } from "lucide-react";
 
 const STATUS_STYLE: Record<SubmissionStatus, string> = {
   draft: "bg-slate-100 text-slate-700 ring-slate-200",
@@ -16,7 +16,7 @@ const STATUS_STYLE: Record<SubmissionStatus, string> = {
 export function StatusBadge({ status }: { status: string }) {
   const s = status as SubmissionStatus;
   return (
-    <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${STATUS_STYLE[s] ?? STATUS_STYLE.draft}`}>
+    <span data-tip={STATUS_TIP[s]} className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${STATUS_STYLE[s] ?? STATUS_STYLE.draft}`}>
       {STATUS_LABEL[s] ?? status}
     </span>
   );
@@ -25,22 +25,31 @@ export function StatusBadge({ status }: { status: string }) {
 export function TypeBadge({ type, priority }: { type: string; priority?: number }) {
   const style =
     type === "partner"
-      ? "bg-navy text-white ring-navy"
+      ? "bg-accent text-white ring-accent"
       : type === "community"
         ? "bg-navy-50 text-navy ring-navy-100"
-        : "bg-white text-muted ring-line";
+        : "bg-surface text-muted ring-line";
   return (
     <span className="inline-flex items-center gap-1">
-      <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ring-1 ring-inset ${style}`}>
+      <span data-tip={TYPE_TIP[type]} className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ring-1 ring-inset ${style}`}>
         {type === "partner" && <BadgeCheck className="size-3" aria-hidden />}
         {SUBMITTER_TYPE_LABEL[type] ?? type}
       </span>
       {!!priority && priority > 0 && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-brand-red/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-brand-red">
+        <span data-tip="Moves ahead of standard submissions in the review queue" className="inline-flex items-center gap-1 rounded-full bg-brand-red/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-brand-red">
           <Star className="size-3 fill-current" aria-hidden />
           Priority
         </span>
       )}
+    </span>
+  );
+}
+
+/** A small "?" that explains the thing next to it, on hover or keyboard focus. */
+export function InfoTip({ text }: { text: string }) {
+  return (
+    <span data-tip={text} tabIndex={0} role="img" aria-label="More information" className="inline-flex cursor-help rounded-full align-[-2px] text-muted hover:text-navy">
+      <CircleQuestionMark className="size-3.5" aria-hidden />
     </span>
   );
 }
@@ -118,6 +127,12 @@ export function Section({ title, description, children, actions }: { title: stri
 }
 
 export function Logo({ dark = false, className = "h-8 w-auto" }: { dark?: boolean; className?: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={dark ? "/logo-dark.png" : "/logo.png"} alt="Potomac24" className={className} />;
+  // Both files are in the page and CSS shows one, so switching theme needs no reload.
+  /* eslint-disable @next/next/no-img-element */
+  return (
+    <>
+      {!dark && <img src="/logo.png" alt="Potomac24" className={`${className} dark:hidden`} />}
+      <img src="/logo-dark.png" alt="Potomac24" className={`${className} ${dark ? "" : "hidden dark:block"}`} />
+    </>
+  );
 }

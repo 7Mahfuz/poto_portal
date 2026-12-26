@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
 import { CloudUpload, File as FileIcon, Image as ImageIcon, Link as LinkIcon, LoaderCircle, Plus, Trash, Video, CircleCheck, CircleX, BadgeCheck } from "lucide-react";
+import { InfoTip } from "./ui";
 import type { Limits } from "@/db/schema";
 
 type Kind = "image" | "video" | "document";
@@ -361,7 +362,7 @@ export function SubmissionForm({
               </select>
             </div>
             <div>
-              <label className="label" htmlFor="embargo">Embargo until <span className="font-normal text-muted">(optional)</span></label>
+              <label className="label" htmlFor="embargo">Embargo until <span className="font-normal text-muted">(optional)</span> <InfoTip text="Editors will not publish before this date and time" /></label>
               <input id="embargo" type="datetime-local" className="input" value={f.embargoAt} onChange={set("embargoAt")} />
             </div>
           </div>
@@ -430,13 +431,13 @@ export function SubmissionForm({
                     </p>
                     {it.status === "uploading" && (
                       <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-line">
-                        <div className="h-full bg-navy transition-[width]" style={{ width: `${Math.round(it.progress * 100)}%` }} />
+                        <div className="h-full bg-accent transition-[width]" style={{ width: `${Math.round(it.progress * 100)}%` }} />
                       </div>
                     )}
                   </div>
-                  {it.status === "done" && <CircleCheck className="size-4 text-emerald-600" aria-label="Uploaded" />}
+                  {it.status === "done" && <CircleCheck className="size-4 text-emerald-600" aria-label="Uploaded" data-tip="Uploaded" />}
                   {it.status === "error" && <CircleX className="size-4 text-rose-600" aria-label="Error" />}
-                  <button type="button" className="btn-ghost btn-sm" onClick={() => removeItem(it)} disabled={it.status === "uploading"} aria-label={`Remove ${it.name}`}>
+                  <button type="button" className="btn-ghost btn-sm" onClick={() => removeItem(it)} disabled={it.status === "uploading"} aria-label={`Remove ${it.name}`} data-tip="Remove this file">
                     <Trash className="size-4" aria-hidden />
                   </button>
                 </li>
@@ -464,7 +465,7 @@ export function SubmissionForm({
                   {l.url && <p className={`hint ${p ? "text-emerald-700" : "text-rose-700"}`}>{p ? `✓ ${p}` : "Only Google Drive, OneDrive or Dropbox links"}</p>}
                 </div>
                 <input className="input" placeholder="What is in it? (e.g. 40 event photos)" value={l.label} onChange={(e) => setLinks((cur) => cur.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
-                <button type="button" className="btn-ghost" onClick={() => setLinks((cur) => cur.filter((_, j) => j !== i))} aria-label="Remove link">
+                <button type="button" className="btn-ghost" onClick={() => setLinks((cur) => cur.filter((_, j) => j !== i))} aria-label="Remove link" data-tip="Remove this link">
                   <Trash className="size-4" aria-hidden />
                 </button>
               </div>
@@ -514,7 +515,7 @@ export function SubmissionForm({
             {initial && initial.id ? "Submit for review" : "Submit for editorial review"}
           </button>
           {!isGuest && (
-            <button type="button" className="btn-secondary px-5 py-3" disabled={!!busy} onClick={() => run("draft")}>
+            <button type="button" className="btn-secondary px-5 py-3" disabled={!!busy} data-tip="Keep it private and finish later" onClick={() => run("draft")}>
               {busy === "draft" && <LoaderCircle className="size-4 animate-spin" aria-hidden />}
               Save draft
             </button>
@@ -540,7 +541,7 @@ export function SubmissionForm({
             <Row k="Review" v={L.priorityReview ? "Priority" : "Standard"} />
           </dl>
         </div>
-        <div className="rounded-xl border border-line bg-white/60 p-5 text-sm text-muted">
+        <div className="rounded-xl border border-line bg-surface/60 p-5 text-sm text-muted">
           Every submission is screened and reviewed by Potomac24 editors before publication. We may edit for length, style and accuracy.
         </div>
       </aside>

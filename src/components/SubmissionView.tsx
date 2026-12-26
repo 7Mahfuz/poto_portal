@@ -141,13 +141,13 @@ export async function SubmissionView({
           <h3 className="mb-4 font-semibold">Timeline</h3>
           <ol className="relative space-y-4 border-l border-line pl-5">
             <li>
-              <span className="absolute -left-1.5 mt-1 size-3 rounded-full border-2 border-white bg-slate-300" aria-hidden />
+              <span className="absolute -left-1.5 mt-1 size-3 rounded-full border-2 border-surface bg-slate-300" aria-hidden />
               <p className="text-sm font-medium">Created</p>
               <p className="text-xs text-muted">{formatDate(s.createdAt, true)}</p>
             </li>
             {events.map((e) => (
               <li key={e.id}>
-                <span className="absolute -left-1.5 mt-1 size-3 rounded-full border-2 border-white bg-navy" aria-hidden />
+                <span className="absolute -left-1.5 mt-1 size-3 rounded-full border-2 border-surface bg-accent" aria-hidden />
                 <p className="text-sm font-medium">{STATUS_LABEL[e.toStatus as SubmissionStatus] ?? e.toStatus}</p>
                 <p className="text-xs text-muted">{formatDate(e.createdAt, true)}{e.note ? ` · ${e.note}` : ""}</p>
               </li>

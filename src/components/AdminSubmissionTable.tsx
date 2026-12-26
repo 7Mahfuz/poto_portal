@@ -37,7 +37,7 @@ export function AdminSubmissionTable({ rows, showWaiting = false }: { rows: Admi
                 <TypeBadge type={s.submitterType} priority={s.priority} />
                 <p className="mt-1 max-w-56 truncate text-xs text-muted">{orgName ?? s.contactOrganization ?? s.contactName}</p>
               </td>
-              <td className="td whitespace-nowrap text-muted" title={formatDate(s.submittedAt ?? s.updatedAt, true)}>
+              <td className="td whitespace-nowrap text-muted" data-tip={formatDate(s.submittedAt ?? s.updatedAt, true)}>
                 {timeAgo(showWaiting ? s.submittedAt : s.updatedAt)}
               </td>
               <td className="td text-xs text-muted">{editor ?? "—"}</td>

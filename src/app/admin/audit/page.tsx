@@ -28,7 +28,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
                 <td className="td whitespace-nowrap text-xs text-muted">{formatDate(r.createdAt, true)}</td>
                 <td className="td text-xs">{r.actorLabel}</td>
                 <td className="td"><code className="rounded bg-paper px-1.5 py-0.5 text-xs">{r.action}</code></td>
-                <td className="td max-w-md truncate font-mono text-[11px] text-muted" title={JSON.stringify(r.details)}>
+                <td className="td max-w-md truncate font-mono text-[11px] text-muted" data-tip={JSON.stringify(r.details)}>
                   {Object.entries(r.details ?? {}).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => `${k}=${typeof v === "object" ? JSON.stringify(v) : v}`).join("  ")}
                 </td>
               </tr>

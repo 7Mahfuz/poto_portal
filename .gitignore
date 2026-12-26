@@ -6,3 +6,4 @@ out/
 .env.local
 *.tsbuildinfo
 next-env.d.ts
+DEMO_ACCOUNTS.md

@@ -41,6 +41,7 @@ export function WithdrawButton({ submissionId, guestToken }: { submissionId: str
   return (
     <button
       className="btn-danger btn-sm"
+      data-tip="Take this back from the editors. It cannot be undone"
       disabled={busy}
       onClick={async () => {
         if (!confirm("Withdraw this submission? Editors will stop reviewing it. This cannot be undone.")) return;
@@ -82,6 +83,7 @@ export function CopyButton({ text, label = "Copy link" }: { text: string; label?
     <button
       type="button"
       className="btn-secondary btn-sm"
+      data-tip="Copy to the clipboard"
       onClick={async () => {
         await navigator.clipboard.writeText(text.startsWith("/") ? window.location.origin + text : text);
         setDone(true);

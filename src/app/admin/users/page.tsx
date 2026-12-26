@@ -43,7 +43,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                   <p className="text-xs text-muted">{u.email}</p>
                 </td>
                 <td className="td">
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${u.role === "admin" ? "bg-navy text-white" : u.role === "editor" ? "bg-navy-50 text-navy" : "bg-paper text-muted ring-1 ring-line"}`}>{u.role}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${u.role === "admin" ? "bg-accent text-white" : u.role === "editor" ? "bg-navy-50 text-navy" : "bg-paper text-muted ring-1 ring-line"}`}>{u.role}</span>
                   {u.status !== "active" && <span className="ml-1 rounded-full bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-800">suspended</span>}
                   {Object.keys(u.limitOverrides ?? {}).length > 0 && <span className="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">custom limits</span>}
                 </td>
