@@ -1,0 +1,66 @@
+/**
+ * All configuration comes from environment variables (see .env.example).
+ * Every integration is optional: without keys the portal falls back to local
+ * demo behaviour (embedded Postgres, files on disk, emails logged to the Outbox).
+ */
+const v = (name: string) => {
+  const value = process.env[name];
+  return value && value.trim() !== "" ? value.trim() : undefined;
+};
+
+export const env = {
+  appUrl: v("APP_URL") ?? "http://localhost:3100",
+  appSecret: v("APP_SECRET") ?? "dev-only-secret-change-me-in-production",
+  demoMode: (v("DEMO_MODE") ?? "true") === "true",
+
+  databaseUrl: v("DATABASE_URL"), // Supabase Postgres; unset = embedded PGlite in .data/pglite
+  autoMigrate: (v("AUTO_MIGRATE") ?? "true") === "true",
+
+  cloudinary: {
+    cloudName: v("CLOUDINARY_CLOUD_NAME"),
+    apiKey: v("CLOUDINARY_API_KEY"),
+    apiSecret: v("CLOUDINARY_API_SECRET"),
+    folder: v("CLOUDINARY_FOLDER") ?? "potomac24-portal",
+  },
+  r2: {
+    accountId: v("R2_ACCOUNT_ID"),
+    accessKeyId: v("R2_ACCESS_KEY_ID"),
+    secretAccessKey: v("R2_SECRET_ACCESS_KEY"),
+    bucket: v("R2_BUCKET"),
+    publicBaseUrl: v("R2_PUBLIC_BASE_URL"), // e.g. https://media.potomac24.com (used for published files)
+  },
+  storageRouting: {
+    image: v("STORAGE_IMAGE_PROVIDER"),
+    video: v("STORAGE_VIDEO_PROVIDER"),
+    document: v("STORAGE_DOCUMENT_PROVIDER"),
+  },
+
+  wordpress: {
+    url: v("WP_URL"),
+    user: v("WP_USER"),
+    appPassword: v("WP_APP_PASSWORD"),
+    postStatus: v("WP_POST_STATUS") ?? "draft",
+  },
+
+  email: {
+    resendApiKey: v("RESEND_API_KEY"),
+    from: v("EMAIL_FROM") ?? "Potomac24 Portal <portal@potomac24.com>",
+    editorialInbox: v("EDITORIAL_EMAIL") ?? "editor@potomac24.com",
+  },
+
+  turnstile: {
+    siteKey: v("NEXT_PUBLIC_TURNSTILE_SITE_KEY"),
+    secretKey: v("TURNSTILE_SECRET_KEY"),
+  },
+
+  guestSubmissionsPerHourPerIp: Number(v("GUEST_SUBMISSIONS_PER_HOUR_PER_IP") ?? 5),
+};
+
+export const integrations = {
+  cloudinary: () => !!(env.cloudinary.cloudName && env.cloudinary.apiKey && env.cloudinary.apiSecret),
+  r2: () => !!(env.r2.accountId && env.r2.accessKeyId && env.r2.secretAccessKey && env.r2.bucket),
+  wordpress: () => !!(env.wordpress.url && env.wordpress.user && env.wordpress.appPassword),
+  email: () => !!env.email.resendApiKey,
+  turnstile: () => !!(env.turnstile.siteKey && env.turnstile.secretKey),
+  supabase: () => !!env.databaseUrl,
+};
