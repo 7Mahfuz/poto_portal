@@ -18,7 +18,7 @@ export default async function Home() {
           <p className="kicker mb-4 flex items-center gap-2">
             <span className="inline-block h-4 w-1 bg-brand-red" aria-hidden /> Potomac24 Newsroom
           </p>
-          <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl">
+          <h1 className="font-serif text-4xl font-bold leading-[1.1] text-ink sm:text-5xl">
             Bring your news to the region&apos;s innovation community.
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">

@@ -95,7 +95,7 @@ export default async function OrgsPage({ searchParams }: { searchParams: Promise
                   <td className="td tabular-nums">{members}</td>
                   <td className="td tabular-nums">{subs}</td>
                   <td className="td">
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${o.status === "active" ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-800"}`}>{o.status}</span>
+                    <span className={`px-2 py-0.5 text-xs font-semibold ${o.status === "active" ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-800"}`}>{o.status}</span>
                   </td>
                 </tr>
               ))}

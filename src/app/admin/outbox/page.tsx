@@ -24,7 +24,7 @@ export default async function OutboxPage() {
         {rows.map((n) => (
           <details key={n.id} className="card group">
             <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 px-5 py-3 text-sm">
-              <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${n.status === "sent" ? "bg-emerald-50 text-emerald-800" : n.status === "failed" ? "bg-rose-50 text-rose-800" : "bg-slate-100 text-slate-600"}`}>{n.status}</span>
+              <span className={`px-2 py-0.5 text-[11px] font-semibold ${n.status === "sent" ? "bg-emerald-50 text-emerald-800" : n.status === "failed" ? "bg-rose-50 text-rose-800" : "bg-slate-100 text-slate-600"}`}>{n.status}</span>
               <span className="font-semibold">{n.subject}</span>
               <span className="text-muted">→ {n.toEmail}</span>
               <span className="ml-auto text-xs text-muted">{formatDate(n.createdAt, true)}</span>

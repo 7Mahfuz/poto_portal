@@ -63,7 +63,7 @@ export async function MembersPanel({ db, org, actor, canManage, maxReps, actions
                 <button className="btn-ghost btn-sm text-rose-700" name="remove" value="1" data-tip="Remove this person from the organization">Remove</button>
               </form>
             ) : (
-              <span className="rounded-full bg-paper px-2.5 py-1 text-xs font-semibold text-muted ring-1 ring-line">{MEMBER_ROLES[role]}</span>
+              <span className="bg-paper px-2.5 py-1 text-xs font-semibold text-muted ring-1 ring-line">{MEMBER_ROLES[role]}</span>
             )}
           </li>
         ))}

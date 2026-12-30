@@ -4,32 +4,43 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-serif4), Georgia, serif;
+  /* Same families as potomac24.com: body, headlines, and menu/buttons/labels. */
+  --font-sans: var(--font-merriweather-sans), Garamond, serif;
+  --font-serif: var(--font-merriweather), Georgia, serif;
+  --font-condensed: var(--font-roboto-condensed), "Arial Narrow", sans-serif;
 
-  /* navy = accent text and borders, accent = filled buttons and pills,
-     panel = the always-dark sidebar and feature card, surface = cards */
-  --color-navy: #12305c;
-  --color-accent: #12305c;
-  --color-accent-deep: #0a1e3d;
-  --color-panel: #0a1e3d;
+  /* potomac24.com is square-cornered and 1240px wide (1280 less the page padding). */
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --container-6xl: 1280px;
+
+  /* Colours from potomac24.com (Foxiz theme options, --g-color #5280a0).
+     navy = accent text and borders (the site blue, darkened so small text stays readable),
+     accent = filled buttons and pills, panel = the always-dark sidebar and feature card,
+     surface = cards, rule = the heavy lines around the menu */
+  --color-navy: #3d6884;
+  --color-accent: #5280a0;
+  --color-accent-deep: #3d6884;
+  --color-panel: #191c20;
   --color-surface: #ffffff;
-  --color-navy-50: #eef2f8;
-  --color-navy-100: #dbe3f0;
+  --color-navy-50: #eef3f6;
+  --color-navy-100: #d4e0e8;
   --color-brand-red: #e4252b;
-  --color-ink: #14171c;
-  --color-paper: #f7f7f5;
-  --color-line: #e4e6ea;
-  --color-muted: #5b6270;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-line: #bfbfbf;
+  --color-muted: #525252;
+  --color-rule: #000000;
 }
 
 :root {
-  --scene-land: #8fa3c2;
-  --scene-river: #1f5fb0;
+  --scene-land: #a3b3bf;
+  --scene-river: #5280a0;
   --scene-signal: #e4252b;
-  --scene-sky: #dfe8f5;
-  --tip-bg: #0a1e3d;
-  --tip-glow: #6fa8f5;
+  --scene-sky: #e6eef3;
+  --tip-bg: #191c20;
+  --tip-glow: #7fb0d1;
 }
 
 [data-theme="claude"] {
@@ -45,6 +56,7 @@
   --color-surface: #fffefb;
   --color-line: #e8e6dc;
   --color-muted: #5e5d59;
+  --color-rule: #141413;
   --scene-land: #c4b8a4;
   --scene-river: #d97757;
   --scene-signal: #8e3a20;
@@ -55,24 +67,26 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-navy: #93b8f3;
-  --color-navy-50: #1b2638;
-  --color-navy-100: #293a56;
-  --color-accent: #2f62b5;
-  --color-accent-deep: #3a70c8;
-  --color-panel: #090e16;
-  --color-brand-red: #f2555a;
-  --color-ink: #e8ebf1;
-  --color-paper: #0e141e;
-  --color-surface: #151d2a;
-  --color-line: #29344a;
-  --color-muted: #9ca7ba;
-  --scene-land: #3d5478;
-  --scene-river: #6fa8f5;
-  --scene-signal: #ff6468;
-  --scene-sky: #14233b;
-  --tip-bg: #22304a;
-  --tip-glow: #7fb2ff;
+  /* The site's own dark mode: #191c20 page, white text, same blue. */
+  --color-navy: #8fb6d0;
+  --color-navy-50: #242d35;
+  --color-navy-100: #33434f;
+  --color-accent: #5280a0;
+  --color-accent-deep: #6391b1;
+  --color-panel: #101215;
+  --color-brand-red: #ff6b6b;
+  --color-ink: #ffffff;
+  --color-paper: #191c20;
+  --color-surface: #1f2328;
+  --color-line: #44484d;
+  --color-muted: #b0b0b0;
+  --color-rule: #ffffff;
+  --scene-land: #4b5963;
+  --scene-river: #7fb0d1;
+  --scene-signal: #ff6b6b;
+  --scene-sky: #222a31;
+  --tip-bg: #33393f;
+  --tip-glow: #7fb0d1;
 
   /* Status colours: pale tints become deep ones, dark text becomes light. */
   --color-slate-50: #1a2230;
@@ -121,7 +135,6 @@
     width: max-content;
     max-width: min(300px, calc(100vw - 16px));
     padding: 7px 11px;
-    border-radius: 8px;
     background: var(--tip-bg);
     color: #fff;
     font-size: 13px;
@@ -155,27 +168,40 @@
 
 @layer base {
   html { -webkit-font-smoothing: antialiased; }
-  body { @apply bg-paper text-ink font-sans; }
+  body { @apply bg-paper text-ink font-sans font-light; }
+  strong { font-weight: 700; }
   ::selection { background: var(--color-navy-100); }
 }
 
 @utility card { @apply rounded-xl border border-line bg-surface; }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-condensed text-[15px] font-semibold transition
       disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy;
   }
 @utility btn-primary { @apply btn bg-accent text-white hover:bg-accent-deep; }
 @utility btn-secondary { @apply btn border border-line bg-surface text-ink hover:bg-navy-50; }
 @utility btn-danger { @apply btn border border-red-200 bg-surface text-red-700 hover:bg-red-50; }
 @utility btn-ghost { @apply btn px-3 text-muted hover:bg-navy-50 hover:text-ink; }
-@utility btn-sm { @apply px-3! py-1.5! text-xs!; }
-@utility label { @apply mb-1.5 block text-sm font-medium text-ink; }
+@utility btn-sm { @apply px-3! py-1.5! text-[13px]!; }
+@utility label { @apply mb-1.5 block font-condensed text-[15px] font-semibold text-ink; }
 @utility hint { @apply mt-1 text-xs text-muted; }
 @utility input {
   @apply block w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-slate-400
       focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15;
   }
-@utility th { @apply px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-muted; }
+@utility th { @apply px-4 py-2.5 text-left font-condensed text-[13px] font-semibold uppercase tracking-wide text-muted; }
 @utility td { @apply px-4 py-3 align-top text-sm; }
-@utility kicker { @apply text-xs font-semibold uppercase tracking-[0.14em] text-muted; }
-.prose-body p { @apply mb-4 leading-7; }
+@utility kicker { @apply font-condensed text-sm font-semibold uppercase tracking-wide text-muted; }
+/* Section title as on the site: blue dot, condensed capitals. */
+@utility block-heading {
+  @apply flex items-center gap-2 font-condensed text-lg leading-snug font-semibold uppercase text-ink;
+  &::before { content: ""; @apply size-2.5 shrink-0 rounded-full bg-accent; }
+}
+/* Menu bar between two rules, items split by small blue squares. */
+@utility site-menu {
+  @apply flex flex-wrap items-center justify-center border-t-2 border-b border-rule py-1.5 font-condensed text-base font-normal;
+  & > * { @apply flex items-center; }
+  & > * + *::before { content: ""; @apply size-1.5 shrink-0 bg-accent; }
+}
+@utility site-menu-link { @apply cursor-pointer px-2.5 py-1.5 tracking-[-0.02em] text-ink transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-navy; }
+.prose-body p { @apply mb-4 leading-7 text-justify; }

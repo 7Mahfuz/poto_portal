@@ -32,7 +32,7 @@ export function AdminNav({ isAdmin, queueCount }: { isAdmin: boolean; queueCount
             <Icon className="size-4 shrink-0" aria-hidden />
             <span className="flex-1">{label}</span>
             {href === "/admin/queue" && queueCount > 0 && (
-              <span className="rounded-full bg-brand-red px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-white">{queueCount}</span>
+              <span className="bg-brand-red px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-white">{queueCount}</span>
             )}
           </Link>
         );

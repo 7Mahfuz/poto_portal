@@ -193,7 +193,7 @@ export default async function ReviewPage({ params, searchParams }: { params: Pro
                       </a>
                       <p className="truncate text-xs text-muted">{PROVIDER_LABEL[l.provider as CloudProvider]} · {l.url}</p>
                     </div>
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${cls}`}>{label}</span>
+                    <span className={`px-2 py-0.5 text-xs font-semibold ${cls}`}>{label}</span>
                   </li>
                 );
               })}

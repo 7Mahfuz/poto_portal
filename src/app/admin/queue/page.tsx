@@ -28,7 +28,7 @@ export default async function Queue({ searchParams }: { searchParams: Promise<{ 
   const chip = (label: string, params: Record<string, string | undefined>, active: boolean) => {
     const q = new URLSearchParams(Object.entries({ ...sp, ...params }).filter(([, v]) => v) as [string, string][]);
     return (
-      <Link key={label} href={`/admin/queue${q.size ? `?${q}` : ""}`} className={`rounded-full px-3 py-1 text-sm ${active ? "bg-accent text-white" : "bg-surface text-muted ring-1 ring-line hover:text-ink"}`}>
+      <Link key={label} href={`/admin/queue${q.size ? `?${q}` : ""}`} className={`px-3 py-1 text-sm ${active ? "bg-accent text-white" : "bg-surface text-muted ring-1 ring-line hover:text-ink"}`}>
         {label}
       </Link>
     );

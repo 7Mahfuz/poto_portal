@@ -16,7 +16,7 @@ const STATUS_STYLE: Record<SubmissionStatus, string> = {
 export function StatusBadge({ status }: { status: string }) {
   const s = status as SubmissionStatus;
   return (
-    <span data-tip={STATUS_TIP[s]} className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${STATUS_STYLE[s] ?? STATUS_STYLE.draft}`}>
+    <span data-tip={STATUS_TIP[s]} className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${STATUS_STYLE[s] ?? STATUS_STYLE.draft}`}>
       {STATUS_LABEL[s] ?? status}
     </span>
   );
@@ -31,12 +31,12 @@ export function TypeBadge({ type, priority }: { type: string; priority?: number 
         : "bg-surface text-muted ring-line";
   return (
     <span className="inline-flex items-center gap-1">
-      <span data-tip={TYPE_TIP[type]} className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ring-1 ring-inset ${style}`}>
+      <span data-tip={TYPE_TIP[type]} className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ring-1 ring-inset ${style}`}>
         {type === "partner" && <BadgeCheck className="size-3" aria-hidden />}
         {SUBMITTER_TYPE_LABEL[type] ?? type}
       </span>
       {!!priority && priority > 0 && (
-        <span data-tip="Moves ahead of standard submissions in the review queue" className="inline-flex items-center gap-1 rounded-full bg-brand-red/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-brand-red">
+        <span data-tip="Moves ahead of standard submissions in the review queue" className="inline-flex items-center gap-1 bg-brand-red/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-brand-red">
           <Star className="size-3 fill-current" aria-hidden />
           Priority
         </span>
@@ -69,7 +69,7 @@ export function PageHeader({
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         {kicker && <p className="kicker mb-2">{kicker}</p>}
-        <h1 className="font-serif text-3xl font-bold tracking-tight text-ink">{title}</h1>
+        <h1 className="font-serif text-3xl font-bold text-ink">{title}</h1>
         {description && <div className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">{description}</div>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
@@ -104,7 +104,7 @@ export function Empty({ title, children, action }: { title: string; children?: R
 export function Stat({ label, value, href, accent }: { label: string; value: number | string; href?: string; accent?: boolean }) {
   const inner = (
     <div className={`card p-5 transition ${href ? "hover:border-navy/30 hover:shadow-sm" : ""}`}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p>
+      <p className="font-condensed text-[13px] font-semibold uppercase tracking-wide text-muted">{label}</p>
       <p className={`mt-2 font-serif text-3xl font-bold tabular-nums ${accent ? "text-brand-red" : "text-ink"}`}>{value}</p>
     </div>
   );
@@ -116,7 +116,7 @@ export function Section({ title, description, children, actions }: { title: stri
     <section className="card">
       <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
         <div>
-          <h2 className="font-semibold text-ink">{title}</h2>
+          <h2 className="block-heading">{title}</h2>
           {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
         </div>
         {actions}

@@ -342,7 +342,7 @@ export function SubmissionForm({
         )}
 
         <section className="card space-y-5 p-6">
-          <h2 className="font-serif text-lg font-bold">Press release</h2>
+          <h2 className="block-heading">Press release</h2>
           <div>
             <label className="label" htmlFor="title">Headline</label>
             <input id="title" className="input text-base font-semibold" value={f.title} onChange={set("title")} maxLength={200} required placeholder="Company raises $3M to expand manufacturing in Baltimore" />
@@ -381,10 +381,10 @@ export function SubmissionForm({
         <section className="card space-y-5 p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="font-serif text-lg font-bold">Images, video and documents</h2>
+              <h2 className="block-heading">Images, video and documents</h2>
               <p className="mt-1 text-sm text-muted">Allowed: {allowedKinds || "none"}. Up to {L.maxFileMb} MB per file, {L.maxFilesPerSubmission} files, {L.maxTotalMbPerSubmission} MB in total.</p>
             </div>
-            <span className="shrink-0 rounded-full bg-navy-50 px-2.5 py-1 text-xs font-semibold tabular-nums text-navy">
+            <span className="shrink-0 bg-navy-50 px-2.5 py-1 text-xs font-semibold tabular-nums text-navy">
               {fmt(totalBytes)} / {L.maxTotalMbPerSubmission} MB
             </span>
           </div>
@@ -448,7 +448,7 @@ export function SubmissionForm({
 
         <section className="card space-y-4 p-6">
           <div>
-            <h2 className="flex items-center gap-2 font-serif text-lg font-bold">
+            <h2 className="block-heading">
               <LinkIcon className="size-4 text-navy" aria-hidden /> Large files and media collections
             </h2>
             <p className="mt-1 text-sm text-muted">
@@ -479,7 +479,7 @@ export function SubmissionForm({
         </section>
 
         <section className="card space-y-5 p-6">
-          <h2 className="font-serif text-lg font-bold">Media contact</h2>
+          <h2 className="block-heading">Media contact</h2>
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label className="label" htmlFor="cname">Name</label>

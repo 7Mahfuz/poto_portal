@@ -65,7 +65,7 @@ Browser ──► Next.js 16 app (Vercel)  ── pages + API routes + server ac
 
 ## Look and feel
 
-- **Themes** (`src/lib/theme.ts`, colours in `src/app/globals.css`): Potomac (default), Claude and Dark. The choice is kept in a cookie, so pages arrive in the right theme. To add one, add it to `THEMES` with an icon in `ThemeSwitcher.tsx`, then a `[data-theme="…"]` block in the CSS. Use tokens such as `bg-surface`, `bg-accent` and `text-ink`, not `bg-white`.
+- **Themes** (`src/lib/theme.ts`, colours in `src/app/globals.css`): Potomac (default, the colours of potomac24.com), Claude and Dark (the site's dark mode). Fonts, square corners and the menu bar follow potomac24.com in every theme. The choice is kept in a cookie, so pages arrive in the right theme. To add one, add it to `THEMES` with an icon in `ThemeSwitcher.tsx`, then a `[data-theme="…"]` block in the CSS. Use tokens such as `bg-surface`, `bg-accent` and `text-ink`, not `bg-white`.
 - **Tooltips**: add `data-tip="…"` to any element.
 - **three.js** draws the sign-in backdrop and the tooltip background. It loads only when needed and holds still when the visitor prefers reduced motion.
 
