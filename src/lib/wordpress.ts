@@ -25,10 +25,11 @@ export type WpResult = { id: number; editUrl: string; simulated: boolean };
 
 /** Creates the WordPress post (draft by default). Simulated when WP credentials are not configured. */
 export async function pushToWordPress(s: Submission, files: SubmissionFile[], links: SubmissionLink[], org: Organization | null): Promise<WpResult> {
-  const content = await buildPostHtml(s, files, links, org);
   if (!integrations.wordpress()) {
     return { id: Math.floor(10000 + Math.random() * 89999), editUrl: "", simulated: true };
   }
+  // Built only for real posts: this step copies R2 media to the public bucket.
+  const content = await buildPostHtml(s, files, links, org);
   const base = env.wordpress.url!.replace(/\/$/, "");
   const auth = Buffer.from(`${env.wordpress.user}:${env.wordpress.appPassword}`).toString("base64");
   const res = await fetch(`${base}/wp-json/wp/v2/posts`, {

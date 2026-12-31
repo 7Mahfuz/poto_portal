@@ -8,6 +8,15 @@ const v = (name: string) => {
   return value && value.trim() !== "" ? value.trim() : undefined;
 };
 
+export type CloudinaryAccount = { slot: "1" | "2"; cloudName: string; apiKey: string; apiSecret: string };
+/** An account counts only when all three of its values are set. */
+const cloudinaryAccount = (slot: "1" | "2", prefix: string): CloudinaryAccount[] => {
+  const cloudName = v(`${prefix}_CLOUD_NAME`);
+  const apiKey = v(`${prefix}_API_KEY`);
+  const apiSecret = v(`${prefix}_API_SECRET`);
+  return cloudName && apiKey && apiSecret ? [{ slot, cloudName, apiKey, apiSecret }] : [];
+};
+
 export const env = {
   appUrl: v("APP_URL") ?? "http://localhost:3100",
   appSecret: v("APP_SECRET") ?? "dev-only-secret-change-me-in-production",
@@ -16,9 +25,8 @@ export const env = {
   autoMigrate: (v("AUTO_MIGRATE") ?? "true") === "true",
 
   cloudinary: {
-    cloudName: v("CLOUDINARY_CLOUD_NAME"),
-    apiKey: v("CLOUDINARY_API_KEY"),
-    apiSecret: v("CLOUDINARY_API_SECRET"),
+    accounts: [...cloudinaryAccount("1", "CLOUDINARY"), ...cloudinaryAccount("2", "CLOUDINARY_2")],
+    active: v("CLOUDINARY_ACTIVE") ?? "1", // account that receives new uploads: 1 | 2
     folder: v("CLOUDINARY_FOLDER") ?? "potomac24-portal",
   },
   r2: {
@@ -26,7 +34,8 @@ export const env = {
     accessKeyId: v("R2_ACCESS_KEY_ID"),
     secretAccessKey: v("R2_SECRET_ACCESS_KEY"),
     bucket: v("R2_BUCKET"),
-    publicBaseUrl: v("R2_PUBLIC_BASE_URL"), // e.g. https://media.potomac24.com (used for published files)
+    publicBucket: v("R2_PUBLIC_BUCKET"), // separate public bucket; files are copied here only when published
+    publicBaseUrl: v("R2_PUBLIC_BASE_URL"), // public domain of that bucket, e.g. https://media.potomac24.com
   },
   storageRouting: {
     image: v("STORAGE_IMAGE_PROVIDER"),
@@ -56,8 +65,9 @@ export const env = {
 };
 
 export const integrations = {
-  cloudinary: () => !!(env.cloudinary.cloudName && env.cloudinary.apiKey && env.cloudinary.apiSecret),
+  cloudinary: () => env.cloudinary.accounts.length > 0,
   r2: () => !!(env.r2.accountId && env.r2.accessKeyId && env.r2.secretAccessKey && env.r2.bucket),
+  r2Public: () => !!(integrations.r2() && env.r2.publicBucket && env.r2.publicBaseUrl && env.r2.publicBucket !== env.r2.bucket),
   wordpress: () => !!(env.wordpress.url && env.wordpress.user && env.wordpress.appPassword),
   email: () => !!env.email.resendApiKey,
   turnstile: () => !!(env.turnstile.siteKey && env.turnstile.secretKey),

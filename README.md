@@ -75,8 +75,8 @@ Browser ──► Next.js 16 app (Vercel)  ── pages + API routes + server ac
 2. **Cloudflare R2.**
    - Create a bucket and an API token with "Object Read & Write".
    - Add a CORS rule for the portal's origin: allow PUT and GET, and the `Content-Type` header.
-   - Optionally, add a custom domain and set it as `R2_PUBLIC_BASE_URL` for published media.
-3. **Cloudinary.** Set the cloud name and API key/secret. Uploads go into `CLOUDINARY_FOLDER`.
+   - For permanent links in published posts, create a second bucket with a public custom domain and give the token access to it. Set `R2_PUBLIC_BUCKET` and `R2_PUBLIC_BASE_URL`. Media is copied there only when an approved submission is sent to WordPress. Never make the main bucket public.
+3. **Cloudinary.** Set the cloud name and API key/secret. Uploads go into `CLOUDINARY_FOLDER`. To add a second account, set the `CLOUDINARY_2_*` values, and choose which account gets new uploads with `CLOUDINARY_ACTIVE` (1 or 2). Existing files stay where they are; keep both sets of keys.
 4. **WordPress.** Create an Application Password for a user with the Editor or Author role. This needs WordPress 5.6 or later; check this on potomac24.com first. Set `WP_URL`, `WP_USER` and `WP_APP_PASSWORD`, and leave `WP_POST_STATUS=draft`.
 5. **Email and bot protection.** Set the Resend key and verify the potomac24.com sending domain. Set the Turnstile keys.
 6. **Vercel.** Import the project, add the environment variables, then set a long random `APP_SECRET`. Point a CNAME for `portal.potomac24.com` at Vercel. WordPress stays on Cloudways and is not changed.

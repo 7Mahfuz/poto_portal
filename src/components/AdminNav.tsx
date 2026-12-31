@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building, ClipboardList, Gauge, Inbox, LayoutDashboard, Mail, ScrollText, Settings2, SlidersHorizontal, Users } from "lucide-react";
+import { ArrowLeft, Building, ClipboardList, Gauge, Inbox, LayoutDashboard, Mail, ScrollText, Settings2, SlidersHorizontal, Users } from "lucide-react";
+import { MAIN_SITE_URL } from "@/lib/constants";
 
 const NAV = [
   { href: "/admin", tip: "Counts and recent activity", label: "Overview", icon: LayoutDashboard, exact: true },
@@ -41,6 +42,9 @@ export function AdminNav({ isAdmin, queueCount }: { isAdmin: boolean; queueCount
         <Link href="/dashboard" data-tip="See the portal as a submitter does" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-white/50 hover:text-white">
           <Gauge className="size-4" aria-hidden /> Contributor view
         </Link>
+        <a href={MAIN_SITE_URL} className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-white/50 hover:text-white">
+          <ArrowLeft className="size-4" aria-hidden /> Back to potomac24.com
+        </a>
       </div>
     </nav>
   );

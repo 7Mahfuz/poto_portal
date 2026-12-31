@@ -1,9 +1,9 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { S3Client, PutObjectCommand, GetObjectCommand, HeadObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, PutObjectCommand, GetObjectCommand, HeadObjectCommand, DeleteObjectCommand, CopyObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { env, integrations } from "../env";
+import { env, integrations, type CloudinaryAccount } from "../env";
 import { hmac, safeEqual } from "../tokens";
 import type { SubmissionFile } from "@/db/schema";
 
@@ -52,18 +52,29 @@ function r2() {
       region: "auto",
       endpoint: `https://${env.r2.accountId}.r2.cloudflarestorage.com`,
       credentials: { accessKeyId: env.r2.accessKeyId!, secretAccessKey: env.r2.secretAccessKey! },
+      // Otherwise presigned PUTs carry the checksum of an empty body and real uploads can be rejected.
+      requestChecksumCalculation: "WHEN_REQUIRED",
     });
   }
   return r2Client;
 }
 
 // ---------- Cloudinary ----------
-function cloudinarySign(params: Record<string, string | number>) {
+/** The account new uploads go to: CLOUDINARY_ACTIVE, or the first configured one. */
+export function activeCloudinary(): CloudinaryAccount | undefined {
+  const { accounts, active } = env.cloudinary;
+  return accounts.find((a) => a.slot === active) ?? accounts[0];
+}
+const cloudinaryBase = (a: CloudinaryAccount) => `https://res.cloudinary.com/${a.cloudName}/`;
+/** The account a stored file lives in, read from its delivery URL. */
+const cloudinaryOwner = (deliveryUrl: string | null) => env.cloudinary.accounts.find((a) => deliveryUrl?.startsWith(cloudinaryBase(a)));
+
+function cloudinarySign(account: CloudinaryAccount, params: Record<string, string | number>) {
   const toSign = Object.keys(params)
     .sort()
     .map((k) => `${k}=${params[k]}`)
     .join("&");
-  return crypto.createHash("sha1").update(toSign + env.cloudinary.apiSecret).digest("hex");
+  return crypto.createHash("sha1").update(toSign + account.apiSecret).digest("hex");
 }
 const cloudinaryResource = (kind: FileKind) => (kind === "video" ? "video" : kind === "image" ? "image" : "raw");
 
@@ -110,14 +121,16 @@ export async function createUploadTicket(args: {
     return { provider, method: "PUT", url, headers: { "Content-Type": contentType } };
   }
   if (provider === "cloudinary") {
+    const account = activeCloudinary();
+    if (!account) throw new Error("Cloudinary is not configured");
     const timestamp = Math.floor(Date.now() / 1000);
     const publicId = `${env.cloudinary.folder}/${key.replace(/\.[^./]+$/, "")}`;
     const params = { public_id: publicId, timestamp };
     return {
       provider,
       method: "POST",
-      url: `https://api.cloudinary.com/v1_1/${env.cloudinary.cloudName}/${cloudinaryResource(kind)}/upload`,
-      fields: { api_key: env.cloudinary.apiKey!, timestamp: String(timestamp), public_id: publicId, signature: cloudinarySign(params) },
+      url: `https://api.cloudinary.com/v1_1/${account.cloudName}/${cloudinaryResource(kind)}/upload`,
+      fields: { api_key: account.apiKey, timestamp: String(timestamp), public_id: publicId, signature: cloudinarySign(account, params) },
     };
   }
   const exp = Date.now() + 15 * 60_000;
@@ -146,30 +159,34 @@ export async function verifyUpload(
   }
   if (f.provider === "cloudinary") {
     if (!cloudinaryResult) throw new Error("Missing Cloudinary upload result");
-    const expected = crypto
-      .createHash("sha1")
-      .update(`public_id=${cloudinaryResult.public_id}&version=${cloudinaryResult.version}${env.cloudinary.apiSecret}`)
-      .digest("hex");
-    if (!safeEqual(expected, cloudinaryResult.signature)) throw new Error("Cloudinary signature mismatch");
+    // Check every account, so uploads in progress survive a change of CLOUDINARY_ACTIVE.
+    const { public_id, version, signature, secure_url } = cloudinaryResult;
+    const account = env.cloudinary.accounts.find((a) => safeEqual(cloudinarySign(a, { public_id, version }), signature));
+    if (!account) throw new Error("Cloudinary signature mismatch");
+    // The signature does not cover the URL, so make sure it points to the same account.
+    if (!secure_url.startsWith(cloudinaryBase(account))) throw new Error("Cloudinary URL mismatch");
     return { sizeBytes: Number(cloudinaryResult.bytes), storageKey: cloudinaryResult.public_id, deliveryUrl: cloudinaryResult.secure_url };
   }
   const stat = await fs.stat(localPath(f.storageKey));
   return { sizeBytes: stat.size };
 }
 
-export async function deleteStored(f: Pick<SubmissionFile, "provider" | "storageKey" | "kind">) {
+export async function deleteStored(f: Pick<SubmissionFile, "provider" | "storageKey" | "kind" | "deliveryUrl">) {
   try {
     if (f.provider === "r2") {
       await r2().send(new DeleteObjectCommand({ Bucket: env.r2.bucket, Key: f.storageKey }));
     } else if (f.provider === "cloudinary") {
+      if (!f.deliveryUrl) return; // the upload was never completed
+      const account = cloudinaryOwner(f.deliveryUrl);
+      if (!account) throw new Error(`No Cloudinary keys for ${f.deliveryUrl}`);
       const timestamp = Math.floor(Date.now() / 1000);
       const body = new URLSearchParams({
         public_id: f.storageKey,
         timestamp: String(timestamp),
-        api_key: env.cloudinary.apiKey!,
-        signature: cloudinarySign({ public_id: f.storageKey, timestamp }),
+        api_key: account.apiKey,
+        signature: cloudinarySign(account, { public_id: f.storageKey, timestamp }),
       });
-      await fetch(`https://api.cloudinary.com/v1_1/${env.cloudinary.cloudName}/${cloudinaryResource(f.kind as FileKind)}/destroy`, {
+      await fetch(`https://api.cloudinary.com/v1_1/${account.cloudName}/${cloudinaryResource(f.kind as FileKind)}/destroy`, {
         method: "POST",
         body,
       });
@@ -181,11 +198,18 @@ export async function deleteStored(f: Pick<SubmissionFile, "provider" | "storage
   }
 }
 
+/** Copies an approved file from the private bucket to the public one and returns its permanent URL. */
+async function publishToPublicBucket(key: string) {
+  const path = key.split("/").map(encodeURIComponent).join("/");
+  await r2().send(new CopyObjectCommand({ Bucket: env.r2.publicBucket, Key: key, CopySource: `${env.r2.bucket}/${path}` }));
+  return `${env.r2.publicBaseUrl!.replace(/\/$/, "")}/${path}`;
+}
+
 /** A URL to view or download the file. Private storage gets short-lived signed URLs. */
 export async function fileUrl(f: SubmissionFile, opts: { forPublishing?: boolean; download?: boolean } = {}) {
   if (f.provider === "cloudinary") return f.deliveryUrl ?? "";
   if (f.provider === "r2") {
-    if (opts.forPublishing && env.r2.publicBaseUrl) return `${env.r2.publicBaseUrl.replace(/\/$/, "")}/${f.storageKey}`;
+    if (opts.forPublishing && integrations.r2Public()) return publishToPublicBucket(f.storageKey);
     return getSignedUrl(
       r2(),
       new GetObjectCommand({

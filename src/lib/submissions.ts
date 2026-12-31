@@ -251,7 +251,7 @@ export async function completeUpload(db: DB, fileId: string, user: User | null, 
     throw new PortalError(`Upload could not be verified: ${err instanceof Error ? err.message : "unknown error"}`);
   }
   if (verified.sizeBytes > mb(ctx.limits.maxFileMb)) {
-    await deleteStored({ ...f, storageKey: verified.storageKey ?? f.storageKey });
+    await deleteStored({ ...f, storageKey: verified.storageKey ?? f.storageKey, deliveryUrl: verified.deliveryUrl ?? f.deliveryUrl });
     await db.delete(submissionFiles).where(eq(submissionFiles.id, f.id));
     throw new LimitError(`The uploaded file is larger than your ${ctx.limits.maxFileMb} MB limit and was removed.`);
   }

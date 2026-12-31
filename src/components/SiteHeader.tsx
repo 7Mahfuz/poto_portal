@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { MAIN_SITE_URL } from "@/lib/constants";
 import { getCurrentUser, getMyOrganizations, isStaff } from "@/lib/auth";
 import { getTheme } from "@/lib/theme-server";
 import { Logo } from "./ui";
@@ -11,7 +13,12 @@ export async function SiteHeader() {
   return (
     <header className="mx-auto w-full max-w-6xl bg-paper px-5">
       <div className="grid grid-cols-[1fr_auto] items-center gap-4 py-5 md:grid-cols-[1fr_auto_1fr]">
-        <span className="hidden font-condensed text-lg font-semibold uppercase text-muted md:block">Partner Portal</span>
+        <div className="col-span-2 font-condensed md:col-span-1">
+          <span className="hidden text-lg font-semibold uppercase text-muted md:block">Partner Portal</span>
+          <a href={MAIN_SITE_URL} className="inline-flex items-center gap-1.5 py-1 text-[15px] text-ink hover:text-navy hover:underline">
+            <ArrowLeft className="size-4 shrink-0" aria-hidden /> Back to potomac24.com
+          </a>
+        </div>
         <Link href="/" aria-label="Potomac24 Partner Portal home">
           <Logo className="h-12 w-auto md:h-20" />
         </Link>

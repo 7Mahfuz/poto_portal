@@ -1,3 +1,6 @@
+/** The main WordPress site the portal belongs to. */
+export const MAIN_SITE_URL = "https://potomac24.com";
+
 export const SUBMISSION_STATUSES = [
   "draft",
   "submitted",
