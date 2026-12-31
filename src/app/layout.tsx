@@ -10,9 +10,15 @@ const serif = Merriweather({ subsets: ["latin", "latin-ext"], variable: "--font-
 const condensed = Roboto_Condensed({ subsets: ["latin", "latin-ext"], variable: "--font-roboto-condensed", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Potomac24 Partner Portal", template: "%s · Potomac24 Portal" },
+  title: { default: "Potomac24 | Community. Impact. Entrepreneurship", template: "%s · Potomac24 Portal" },
   description: "Submit press releases, images and video to the Potomac24 newsroom.",
-  icons: { icon: "/icon.png" },
+  icons: {
+    icon: [
+      { url: "/p24-icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/p24-icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/p24-apple-180.png",
+  },
   robots: { index: false, follow: false },
 };
 
